@@ -1,0 +1,276 @@
+/* ============================================================
+   css/global.css - Arquitetura de Layout SaaS Elite
+   ============================================================ */
+
+/* --- 1. ESTRUTURA DE TELA CHEIA --- */
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--bg-app); /* Ice Blue */
+    overflow-x: hidden;
+}
+
+/* --- 2. SIDEBAR ELITE (FIXA À ESQUERDA) --- */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background-color: var(--bg-sidebar);
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 35px 20px;
+    z-index: 1000;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.logo-container {
+    padding: 0 15px 35px;
+    text-align: center;
+}
+
+.site-logo {
+    width: 155px;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+/* Grupos de Navegação Sidebar */
+.nav-menu {
+    flex-grow: 1;
+}
+
+.nav-label {
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin: 25px 0 12px 15px;
+    display: block;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 12px 18px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 6px;
+    transition: var(--transition);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.nav-link i {
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: var(--primary);
+    color: var(--secondary);
+    font-weight: 800;
+    box-shadow: 0 8px 25px var(--primary-glow);
+}
+
+/* Rodapé da Sidebar */
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* --- 3. ÁREA DE CONTEÚDO (MAIN LAYOUT) --- */
+.app-container {
+    margin-left: 280px; /* Alinhado com a largura da sidebar */
+    width: calc(100% - 280px);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 0; /* Evita quebra de flexbox */
+}
+
+/* HEADER GLASSMORPHISM */
+.main-header {
+    height: 80px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 45px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.header-left {
+    flex: 1;
+}
+
+.search-bar {
+    background: #f1f5f9;
+    padding: 12px 22px;
+    border-radius: 16px;
+    width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.search-bar:focus-within {
+    background: var(--white);
+    border-color: var(--blue-green);
+    box-shadow: var(--shadow-sm);
+}
+
+.search-bar input {
+    background: none;
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text-main);
+}
+
+.search-bar kbd {
+    background: white;
+    border: 1px solid #cbd5e1;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-divider {
+    width: 1px;
+    height: 30px;
+    background: var(--border-light);
+}
+
+/* --- 4. VIEWPORT E TABS --- */
+.main-content {
+    padding: 40px;
+    flex: 1; /* Empurra o footer para baixo */
+}
+
+.tab-content {
+    display: none;
+    animation: tabFadeIn 0.5s ease-out forwards;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes tabFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 5. FOOTER SaaS PREMIUM --- */
+.main-footer {
+    padding: 25px 45px;
+    background: white;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.footer-left strong {
+    color: var(--secondary);
+}
+
+.footer-right {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-right a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.footer-right a:hover {
+    color: var(--blue-green);
+}
+
+/* --- 6. OVERLAY DE CARREGAMENTO (LOADER) --- */
+.loader-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-sidebar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    transition: opacity 0.5s ease;
+}
+
+.spinner-premium {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 183, 3, 0.1);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- 7. RESPONSIVIDADE ELITE --- */
+@media (max-width: 1150px) {
+    .sidebar { width: 95px; padding: 30px 15px; }
+    .nav-label, .nav-link span, .u-info, .sidebar-bottom span, .site-logo, .u-greeting, .user-plan, .arrow-icon {
+        display: none;
+    }
+    .app-container { margin-left: 95px; width: calc(100% - 95px); }
+    .nav-link { justify-content: center; padding: 15px; }
+    .nav-link i { font-size: 1.4rem; }
+    .search-bar { width: 250px; }
+}
+
+@media (max-width: 768px) {
+    .main-header { padding: 0 20px; }
+    .main-content { padding: 25px 15px; }
+    .search-bar { display: none; }
+    .main-footer { flex-direction: column; gap: 15px; text-align: center; }
+}
